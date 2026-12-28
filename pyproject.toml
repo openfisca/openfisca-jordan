@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "OpenFisca-Jordan"
+version = "0.1.0"
+description = "OpenFisca tax and benefit system for Jordan"
+readme = "README.md"
+license = { text = "AGPL-3.0" }
+authors = [{ name = "OpenFisca Team", email = "contact@openfisca.org" }]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+keywords = ["benefit", "jordan", "microsimulation", "social", "tax"]
+dependencies = [
+    "OpenFisca-Core >= 43",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest >= 8.3.3",
+    "yamllint >= 1.11.1",
+    "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["openfisca_jordan"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["F403", "F405", "E501"]
