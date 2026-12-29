@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+* Deductions for documented expenses: 4,000 JOD for the household (art. 9 A.2 as enacted, 2015-2018); from 2019
+  (art. 9 A.3 as replaced by Law No. 38 of 2018), 1,000 JOD for the taxpayer and 1,000 for the spouse from 2020,
+  1,000 per child up to 3,000 from 2019. Ceiling on exemptions: 28,000 JOD (2015-2018), 23,000 JOD (art. 9 B-C,
+  from 2019). Variables exonerations_impot_revenu, deduction_frais_justifies and their inputs.
+* References: the Gazette pages of Law No. 34 of 2014 (p. 7402) and Law No. 38 of 2018 (p. 7290-7291) read in the
+  ISTD reproduction of the Gazette.
+
 ## 0.3.0
 
 * National solidarity contribution of natural persons, 1 % of taxable income above 200,000 JOD (art. 11 F.1.f,

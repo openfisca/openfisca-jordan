@@ -1,4 +1,4 @@
-from openfisca_core.model_api import YEAR, Variable, max_
+from openfisca_core.model_api import YEAR, Variable, max_, min_
 import numpy as np
 
 from openfisca_jordan.entities import Person
@@ -18,18 +18,91 @@ class a_des_personnes_a_charge(Variable):
     label = "The taxpayer supports a spouse or children (exemption of art. 9 A.2 of Law No. 34 of 2014)"
 
 
+class nombre_enfants_a_charge(Variable):
+    value_type = int
+    entity = Person
+    definition_period = YEAR
+    label = "Number of children supported by the taxpayer (deduction of art. 9 A.3.c of Law No. 34 of 2014)"
+
+
+class frais_justifies_contribuable(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Documented medical, education, rent, housing-loan interest and murabaha expenses of the taxpayer (JOD); "
+        "2015-2018: of the whole household, technical, engineering and legal services included"
+    )
+
+
+class frais_justifies_conjoint(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Documented expenses of the taxpayer's spouse (JOD), same kinds as frais_justifies_contribuable"
+
+
+class frais_justifies_enfants(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Documented expenses of the children supported by the taxpayer (JOD), same kinds"
+
+
+class deduction_frais_justifies(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Deduction for documented expenses (JOD), art. 9 A.2 (2015-2018) or A.3 (from 2019) of Law No. 34 of 2014"
+    reference = "Income Tax Law No. 34 of 2014, art. 9 A.2 as enacted; art. 9 A.3 as replaced by Law No. 38 of 2018"
+
+    def formula_2015_01_01(person, period, parameters):
+        frais = (
+            person("frais_justifies_contribuable", period)
+            + person("frais_justifies_conjoint", period)
+            + person("frais_justifies_enfants", period)
+        )
+        return min_(frais, parameters(period).impot_revenu.frais_justifies.plafond_menage)
+
+    def formula_2019_01_01(person, period, parameters):
+        p = parameters(period).impot_revenu.frais_justifies
+        enfants = min_(
+            person("frais_justifies_enfants", period),
+            min_(p.par_enfant * person("nombre_enfants_a_charge", period), p.plafond_enfants),
+        )
+        return (
+            min_(person("frais_justifies_contribuable", period), p.contribuable)
+            + min_(person("frais_justifies_conjoint", period), p.conjoint)
+            + enfants
+        )
+
+
+class exonerations_impot_revenu(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Exemptions of art. 9 A of Law No. 34 of 2014 (JOD), within the ceiling of art. 9 B-C"
+    reference = "Income Tax Law No. 34 of 2014, art. 9 A, B and C"
+
+    def formula_2015_01_01(person, period, parameters):
+        p = parameters(period).impot_revenu
+        exonerations = (
+            p.exoneration_personnelle
+            + p.exoneration_personnes_a_charge * person("a_des_personnes_a_charge", period)
+            + person("deduction_frais_justifies", period)
+        )
+        return min_(exonerations, p.plafond_exonerations)
+
+
 class revenu_imposable(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Annual taxable income (JOD), after the exemptions of art. 9 A.1 and A.2, rounded down to the dinar"
-    reference = "Income Tax Law No. 34 of 2014, art. 9 A and 11 E"
+    label = "Annual taxable income (JOD), after the exemptions of art. 9, rounded down to the dinar"
+    reference = "Income Tax Law No. 34 of 2014, art. 9 and 11 E"
 
     def formula_2015_01_01(person, period, parameters):
-        p = parameters(period).impot_revenu
-        exonerations = p.exoneration_personnelle + p.exoneration_personnes_a_charge * person(
-            "a_des_personnes_a_charge", period
-        )
+        exonerations = person("exonerations_impot_revenu", period)
         return np.floor(max_(person("revenu_annuel", period) - exonerations, 0))
 
 

@@ -1,0 +1,11 @@
+description: Deduction for documented expenses per child, at most
+metadata:
+  unit: currency-JOD
+  reference:
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 7، المادة 9 (أ/3/ج) كما عدلت: « ألف دينار لكل ولد وبحد اقصى (ثلاثة آلاف) دينار » (Law No. 38 of 2018, art. 7,
+        art. 9 A.3.c: 1,000 JOD per child, no starting year: from the entry into force, 2019) — Official Gazette, p. 7290-7291 (pages seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2019-01-01:
+    value: 1000

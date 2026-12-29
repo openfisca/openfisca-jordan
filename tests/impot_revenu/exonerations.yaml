@@ -1,0 +1,60 @@
+# Art. 9 A.3 (frais justifiés) et plafonds art. 9 B-C ; cas du guide Jordanie
+# (docs/notes/income-tax-research-note-2026-12-22.md, § 3.2) et cas aux bornes.
+
+- name: Couple, two children, 24,000 JOD, maximum documented expenses (2025)
+  period: 2025
+  input:
+    revenu_annuel: 24000
+    a_des_personnes_a_charge: true
+    nombre_enfants_a_charge: 2
+    frais_justifies_contribuable: 1500
+    frais_justifies_conjoint: 1000
+    frais_justifies_enfants: 2500
+  output:
+    # 1,000 + 1,000 + min(2,500, 2 x 1,000) = 4,000 ; 9,000 + 9,000 + 4,000 = 22,000 (< 23,000)
+    deduction_frais_justifies: 4000
+    exonerations_impot_revenu: 22000
+    impot_revenu: 100
+
+- name: Couple, four children, the ceiling of 23,000 JOD binds (2025)
+  period: 2025
+  input:
+    revenu_annuel: 60000
+    a_des_personnes_a_charge: true
+    nombre_enfants_a_charge: 4
+    frais_justifies_contribuable: 1000
+    frais_justifies_conjoint: 1000
+    frais_justifies_enfants: 5000
+  output:
+    # children: min(5,000, min(4,000, 3,000)) = 3,000 ; 18,000 + 5,000 = 23,000 = ceiling
+    deduction_frais_justifies: 5000
+    exonerations_impot_revenu: 23000
+    revenu_imposable: 37000
+
+- name: 2019, only the children's expenses are deductible
+  period: 2019
+  input:
+    revenu_annuel: 30000
+    a_des_personnes_a_charge: true
+    nombre_enfants_a_charge: 1
+    frais_justifies_contribuable: 1000
+    frais_justifies_conjoint: 1000
+    frais_justifies_enfants: 1000
+  output:
+    # 10,000 + 10,000 + 1,000 = 21,000 (< 23,000)
+    deduction_frais_justifies: 1000
+    exonerations_impot_revenu: 21000
+
+- name: 2016, household expenses capped at 4,000 JOD and exemptions at 28,000 JOD
+  period: 2016
+  input:
+    revenu_annuel: 40000
+    a_des_personnes_a_charge: true
+    frais_justifies_contribuable: 3000
+    frais_justifies_enfants: 2500
+  output:
+    # min(5,500, 4,000) = 4,000 ; 12,000 + 12,000 + 4,000 = 28,000
+    deduction_frais_justifies: 4000
+    exonerations_impot_revenu: 28000
+    # 12,000 : 7 % of 10,000 + 14 % of 2,000
+    impot_revenu: 980
