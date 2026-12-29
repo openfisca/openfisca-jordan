@@ -17,10 +17,14 @@ metadata:
     excess over 200,000 JOD, as the English translation words it; the Arabic page is an image.
 brackets:
   - threshold:
-      2019-01-01: 0
+      2019-01-01:
+        value: 0
     rate:
-      2019-01-01: 0
+      2019-01-01:
+        value: 0
   - threshold:
-      2019-01-01: 200000
+      2019-01-01:
+        value: 200000
     rate:
-      2019-01-01: 0.01
+      2019-01-01:
+        value: 0.01

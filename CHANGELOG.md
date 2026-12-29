@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+* Brackets of `impot_revenu/bareme.yaml` and `impot_revenu/contribution_solidarite.yaml` written in the long form
+  `{value: x}` (`ppg-explorer fix --tier A`, OUT-11): json-model 5.2.0 rejects the short form `date: value`. Values
+  unchanged.
+
 ## 0.5.0
 
 * Social security contributions of employees, Social Security Law No. 1 of 2014 (MOD-04): monthly variables
