@@ -1,0 +1,28 @@
+# Units of the parameters, read by the legislation explorer
+# (legislation-parameters-explorer, UNITS_FILE_PATH) and by json-model.
+- name: /1
+  label:
+    one: percent
+    other: percent
+  ratio: true
+  short_label: "%"
+- name: currency-JOD
+  label:
+    one: Jordanian dinar
+    other: Jordanian dinars
+  short_label: JOD
+- name: year
+  label:
+    one: year
+    other: years
+  short_label:
+    one: yr
+    other: yrs
+- name: month
+  label:
+    one: month
+    other: months
+- name: day
+  label:
+    one: day
+    other: days

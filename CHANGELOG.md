@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+* `openfisca_jordan/units.yaml`: units of the parameters (`/1`, `currency-JOD`, year, month, day), required by
+  json-model and the legislation explorer.
+
 ## 0.4.0
 
 * Deductions for documented expenses: 4,000 JOD for the household (art. 9 A.2 as enacted, 2015-2018); from 2019
