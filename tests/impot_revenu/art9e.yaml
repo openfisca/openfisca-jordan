@@ -1,0 +1,36 @@
+# Art. 9 E (loi 38/2018, art. 7 ; JO p. 7291) : exemption des personnes à charge partagée entre soutiens de famille,
+# selon la part de la charge justifiée, à défaut à parts égales. Pas de règle de partage avant 2019.
+
+- name: Two breadwinners sharing the exemption for dependants equally, 30,000 JOD each in 2025
+  period: 2025
+  input:
+    revenu_annuel: 30000
+    a_des_personnes_a_charge: true
+    part_exoneration_personnes_a_charge: 0.5
+  output:
+    # 9,000 + 9,000 x 50 % = 13,500 ; 30,000 - 13,500 = 16,500 : 250 + 500 + 750 + 300
+    exonerations_impot_revenu: 13500
+    revenu_imposable: 16500
+    impot_revenu: 1800
+
+- name: Female breadwinner bearing two thirds of the support, 2025
+  period: 2025
+  input:
+    revenu_annuel: 30000
+    a_des_personnes_a_charge: true
+    part_exoneration_personnes_a_charge: 0.6667
+  output:
+    # 9,000 + 9,000 x 0.6667 = 15,000.3
+    exonerations_impot_revenu: 15000.3
+  absolute_error_margin: 0.01
+
+- name: No sharing rule in 2018
+  period: 2018
+  input:
+    revenu_annuel: 30000
+    a_des_personnes_a_charge: true
+    part_exoneration_personnes_a_charge: 0.5
+  output:
+    # 12,000 + 12,000 ; 30,000 - 24,000 = 6,000 : 7 %
+    exonerations_impot_revenu: 24000
+    impot_revenu: 420

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+* Art. 9 E of Law No. 34 of 2014, from 2019 (Law No. 38 of 2018, art. 7; Arabic text read on the Gazette, p. 7291):
+  the exemption for dependants is shared between the breadwinners who claim it, a female breadwinner included; new
+  input part_exoneration_personnes_a_charge (share of the support shown by documents, otherwise equal shares;
+  default 1). The 2014 text (Gazette p. 7402) has no such rule. 3 tests.
+
 ## 0.7.0
 
 * Exempt income of art. 4 A (MOD-04), 2010 onwards: exempt part of the gross monthly pension (4,000 JOD under Law
