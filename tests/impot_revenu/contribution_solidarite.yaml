@@ -1,0 +1,21 @@
+- name: No solidarity contribution below 200,000 JOD of taxable income (2025)
+  period: 2025
+  input:
+    revenu_annuel: 60000
+  output:
+    contribution_solidarite: 0
+
+- name: Solidarity contribution, 1,000,000 JOD of taxable income (2025)
+  period: 2025
+  input:
+    revenu_annuel: 1009000
+  output:
+    # 1 % of (1,000,000 - 200,000)
+    contribution_solidarite: 8000
+
+- name: No solidarity contribution before Law No. 38 of 2018 (2016)
+  period: 2016
+  input:
+    revenu_annuel: 1012000
+  output:
+    contribution_solidarite: 0

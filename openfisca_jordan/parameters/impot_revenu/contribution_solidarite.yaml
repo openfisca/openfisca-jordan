@@ -1,0 +1,26 @@
+description: >-
+  National solidarity contribution of natural persons (art. 11 F.1.f of Law No. 34 of 2014, as replaced by Law
+  No. 38 of 2018): rate on the part of the annual taxable income exceeding the threshold
+metadata:
+  type: marginal_rate
+  threshold_unit: currency-JOD
+  rate_unit: /1
+  reference:
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 11 (و/1/و) كما عدلت (Law No. 38 of 2018 amending Law
+        No. 34 of 2014, art. 11 F.1.f: "(1%) of the natural person's taxable income exceeding (200,000) two hundred
+        thousand dinars"; Arabic consolidated text p. 18, ISTD English translation p. 14) — Official Gazette
+        No. 5547, 2 December 2018, p. 7285 (issue not seen)
+  documentation: >-
+    Revenue of the National Solidarity Account, collected with the tax (art. 11 F.2). Read as a rate on the
+    excess over 200,000 JOD, as the English translation words it; the Arabic page is an image.
+brackets:
+  - threshold:
+      2019-01-01: 0
+    rate:
+      2019-01-01: 0
+  - threshold:
+      2019-01-01: 200000
+    rate:
+      2019-01-01: 0.01

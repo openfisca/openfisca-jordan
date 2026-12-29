@@ -42,3 +42,14 @@ class impot_revenu(Variable):
 
     def formula_2015_01_01(person, period, parameters):
         return parameters(period).impot_revenu.bareme.calc(person("revenu_imposable", period))
+
+
+class contribution_solidarite(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "National solidarity contribution of the person (JOD), 1 % of taxable income above 200,000 JOD"
+    reference = "Income Tax Law No. 34 of 2014, art. 11 F.1.f, as replaced by Law No. 38 of 2018"
+
+    def formula_2019_01_01(person, period, parameters):
+        return parameters(period).impot_revenu.contribution_solidarite.calc(person("revenu_imposable", period))
