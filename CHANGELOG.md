@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0
+
+* Old-age contributions of young workers (MOD-04). Art. 4 D of Law No. 1 of 2014, added by Law No. 24 of 2019 (art. 2,
+  Gazette p. 5554 read) from 1 October 2019 and repealed by Law No. 11 of 2023 (art. 2) from 1 January 2023: a firm of
+  25 employees or fewer, registered after the law and for at most five years, may exclude workers aged 28 or under
+  from old-age insurance, paying 1 % for disability and death. Art. 59 C (Law No. 11 of 2023) and Regulation No. 45
+  of 2024 (art. 2-4, read in the SSC edition), from 1 August 2024: on request, the employer's old-age contribution is
+  reduced by 40 % (25 employees or fewer) or 20 % (26 to 50) for Jordanians under 30 not previously insured. New
+  inputs age, effectif_entreprise, jordanien, deja_assure_auparavant and the requests of the firm. 7 tests.
+
 ## 0.9.0
 
 * Voluntary insured persons of the Social Security Corporation (MOD-04), Social Security Law No. 1 of 2014, art. 7

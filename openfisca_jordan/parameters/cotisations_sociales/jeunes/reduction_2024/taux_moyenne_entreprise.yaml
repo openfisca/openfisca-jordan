@@ -1,0 +1,10 @@
+description: Reduction of the employer's old-age contribution in a medium firm
+metadata:
+  unit: /1
+  reference:
+    2024-08-01:
+      title: >-
+        نظام رقم (45) لسنة 2024، نظام تخفيض اشتراكات تأمين الشيخوخة والعجز والوفاة للعاملين في منشآت القطاع الخاص, المادة 3 (ب): « بنسبة (20%) للمنشأة المتوسطة » (Regulation No. 45 of 2024 on the reduction of the old-age, disability and death contributions of private-sector employees, art. 3 B; issued under art. 59 C of Law No. 1 of 2014 as amended by Law No. 11 of 2023, which caps the reduction at 50 %) — Official Gazette No. 5942, in force on 1 August 2024 as printed by the SSC edition (issue not seen); Arabic text read in the SSC edition (ssc-reglement-reduction-cotisations-vieillesse-2024-ar.pdf, p. 7)
+values:
+  2024-08-01:
+    value: 0.2

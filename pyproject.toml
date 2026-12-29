@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "OpenFisca-Jordan"
-version = "0.9.0"
+version = "0.10.0"
 description = "OpenFisca tax and benefit system for Jordan"
 readme = "README.md"
 license = { text = "AGPL-3.0" }

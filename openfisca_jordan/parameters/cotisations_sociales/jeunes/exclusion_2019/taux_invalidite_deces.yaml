@@ -1,0 +1,17 @@
+description: Disability and death contribution paid by the firm for an excluded young worker, on the wage subject to deduction
+metadata:
+  unit: /1
+  reference:
+    2019-10-01:
+      title: >-
+        قانون رقم (24) لسنة 2019، قانون معدل لقانون الضمان الاجتماعي, المادة 2، المادة 4 (د/1) المضافة: « على أن تلتزم المنشأة بدفع اشتراكات تأمين العجز والوفاة بنسبة (1%) من أجور المؤمن عليهم الخاضعة للاقتطاع » (Law No. 24 of 2019 amending the Social Security Law, art. 2, adding art. 4 D.1: the firm pays 1 % for disability and death; in force on its publication, art. 1) — Official Gazette p. 5554 (page seen); No. 5599 of 1 October 2019 as given by an SSC text (issue not seen)
+    2023-01-01:
+      title: >-
+        قانون معدل لقانون الضمان الاجتماعي رقم (11) لسنة 2023, المادة 2: « تلغى الفقرة (د) من المادة (4) من القانون الأصلي » (Law No. 11 of 2023, art. 2, repealing art. 4 D, in force on 1 January 2023, art. 1) — Official Gazette No. 5851, 16 April 2023, p. 1782 (read in the Adaleh reproduction; issue not seen)
+  documentation: >-
+    The other insurances remain due (art. 4 D.2). The exclusion is a faculty (« يجوز »), modelled as an input of the firm's choice.
+values:
+  2019-10-01:
+    value: 0.01
+  2023-01-01:
+    value: null
