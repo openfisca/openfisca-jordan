@@ -1,4 +1,4 @@
-from openfisca_core.model_api import YEAR, Variable, max_, min_
+from openfisca_core.model_api import MONTH, YEAR, Variable, max_, min_
 import numpy as np
 
 from openfisca_jordan.entities import Person
@@ -81,10 +81,10 @@ class exonerations_impot_revenu(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Exemptions of art. 9 A of Law No. 34 of 2014 (JOD), within the ceiling of art. 9 B-C"
-    reference = "Income Tax Law No. 34 of 2014, art. 9 A, B and C"
+    label = "Exemptions of art. 9 A of the income tax law (JOD), within the ceiling of art. 9 B (and C from 2015)"
+    reference = "Temporary Income Tax Law No. 28 of 2009, art. 9 A-B (2010-2014); Income Tax Law No. 34 of 2014, art. 9 A, B and C"
 
-    def formula_2015_01_01(person, period, parameters):
+    def formula_2010_01_01(person, period, parameters):
         p = parameters(period).impot_revenu
         exonerations = (
             p.exoneration_personnelle
@@ -99,9 +99,9 @@ class revenu_imposable(Variable):
     entity = Person
     definition_period = YEAR
     label = "Annual taxable income (JOD), after the exemptions of art. 9, rounded down to the dinar"
-    reference = "Income Tax Law No. 34 of 2014, art. 9 and 11 E"
+    reference = "Temporary Income Tax Law No. 28 of 2009, art. 9 and 11 D (2010-2014); Income Tax Law No. 34 of 2014, art. 9 and 11 E"
 
-    def formula_2015_01_01(person, period, parameters):
+    def formula_2010_01_01(person, period, parameters):
         exonerations = person("exonerations_impot_revenu", period)
         return np.floor(max_(person("revenu_annuel", period) - exonerations, 0))
 
@@ -110,10 +110,10 @@ class impot_revenu(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Income tax of the person (JOD), schedule of art. 11 A of Law No. 34 of 2014"
-    reference = "Income Tax Law No. 34 of 2014, art. 11 A"
+    label = "Income tax of the person (JOD), schedule of art. 11 A of the income tax law"
+    reference = "Temporary Income Tax Law No. 28 of 2009, art. 11 A (2010-2014); Income Tax Law No. 34 of 2014, art. 11 A"
 
-    def formula_2015_01_01(person, period, parameters):
+    def formula_2010_01_01(person, period, parameters):
         return parameters(period).impot_revenu.bareme.calc(person("revenu_imposable", period))
 
 
@@ -126,3 +126,45 @@ class contribution_solidarite(Variable):
 
     def formula_2019_01_01(person, period, parameters):
         return parameters(period).impot_revenu.contribution_solidarite.calc(person("revenu_imposable", period))
+
+
+WITHHOLDING_REFERENCE = "Executive Instructions No. 2 of 2019 on income tax withholding, art. 3 A"
+
+
+class base_retenue_salaire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = "Monthly wage above one twelfth of the exemptions of art. 9 A.1 and A.2, base of the withholding (JOD)"
+    reference = WITHHOLDING_REFERENCE
+
+    def formula_2019_01_01(person, period, parameters):
+        p = parameters(period).impot_revenu
+        exonerations = p.exoneration_personnelle + p.exoneration_personnes_a_charge * person(
+            "a_des_personnes_a_charge", period.this_year
+        )
+        return max_(person("salaire_mensuel", period) - exonerations / 12, 0)
+
+
+class retenue_impot_revenu_salaire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = "Income tax withheld from the monthly wage by the employer (JOD), a payment on account of the annual tax"
+    reference = "Executive Instructions No. 2 of 2019 on income tax withholding, art. 3 A.1"
+
+    def formula_2019_01_01(person, period, parameters):
+        bareme = parameters(period).impot_revenu.retenue_salaires.bareme
+        return bareme.calc(person("base_retenue_salaire", period))
+
+
+class retenue_contribution_solidarite_salaire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = "National solidarity contribution withheld from the monthly wage (JOD), 1 % above 16,666 JOD a month"
+    reference = "Executive Instructions No. 2 of 2019 on income tax withholding, art. 3 A.2"
+
+    def formula_2019_01_01(person, period, parameters):
+        bareme = parameters(period).impot_revenu.retenue_salaires.contribution_solidarite
+        return bareme.calc(person("base_retenue_salaire", period))

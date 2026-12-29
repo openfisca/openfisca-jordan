@@ -1,9 +1,12 @@
-description: Schedule of art. 11 A of Income Tax Law No. 34 of 2014, for the annual taxable income of a natural person
+description: Schedule of art. 11 A of the income tax law (temporary Law No. 28 of 2009, then Law No. 34 of 2014), for the annual taxable income of a natural person
 metadata:
   type: marginal_rate
   threshold_unit: currency-JOD
   rate_unit: /1
   reference:
+    2010-01-01:
+      title: >-
+        قانون مؤقت رقم (28) لسنة 2009، قانون ضريبة الدخل, المادة 11 (أ): « (7%) ... من الاثني عشر الف دينار الاولى » و« (14%) ... عن كل دينار يزيد على ذلك » (Temporary Income Tax Law No. 28 of 2009, art. 11 A: 7 % on the first 12,000 JOD, 14 % above; art. 11 C lets the Council of Ministers lower the rates by at most 1 point a year, not below 5 % and 10 %, use not established; in force on 1 January 2010, art. 1, for the tax periods 2010 to 2014) — Arabic text read in the ISTD reproduction of the law, p. 16-17; Official Gazette reference not seen
     2015-01-01:
       title: >-
         قانون ضريبة الدخل رقم (34) لسنة 2014, المادة 11 (أ) (Income Tax Law No. 34 of 2014, art. 11 A, as enacted;
@@ -17,23 +20,29 @@ metadata:
   documentation: >-
     Values and sources as in the Jordan Tax-Benefit Guide, Income tax chapter
     (https://public-policy-guides.github.io/jordan/, dispositifs/income-tax.yml, steps loi-2014 and loi-2018).
-    The Arabic text is authoritative; the ISTD English translation is unofficial. Schedules before 2015 are not
-    coded; the 1 % national solidarity contribution above 200,000 JOD (art. 11 F.1.f) is not coded yet.
+    The Arabic text is authoritative; the ISTD English translation is unofficial. Schedules before 2010 (Law No. 57
+    of 1985) are not coded; the national solidarity contribution is in contribution_solidarite.yaml.
 brackets:
   - threshold:
-      2015-01-01:
+      2010-01-01:
         value: 0
     rate:
+      2010-01-01:
+        value: 0.07
       2015-01-01:
         value: 0.07
       2019-01-01:
         value: 0.05
   - threshold:
+      2010-01-01:
+        value: 12000
       2015-01-01:
         value: 10000
       2019-01-01:
         value: 5000
     rate:
+      2010-01-01:
+        value: 0.14
       2015-01-01:
         value: 0.14
       2019-01-01:

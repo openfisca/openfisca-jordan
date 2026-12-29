@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0
+
+* Income tax of 2010-2014, temporary Law No. 28 of 2009 (MOD-04): schedule of art. 11 A (7 % up to 12,000 JOD,
+  14 % above), exemptions of art. 9 A (12,000 JOD for the taxpayer, 12,000 JOD for the dependants) and ceiling of
+  art. 9 B (24,000 JOD per family); formulas of exonerations_impot_revenu, revenu_imposable and impot_revenu start in
+  2010. Arabic text read in the ISTD reproduction of the law, p. 16-17; Gazette reference not seen. 3 tests.
+* Monthly withholding on wages from 2019, Executive Instructions No. 2 of 2019, art. 3 A: base_retenue_salaire,
+  retenue_impot_revenu_salaire (brackets of 416 JOD, last threshold 83,333 JOD, after one twelfth of the exemptions of
+  art. 9 A.1-A.2) and retenue_contribution_solidarite_salaire (1 % above 16,666 JOD a month); parameters
+  impot_revenu.retenue_salaires. Text read in the Sarh tax library; Gazette No. 5558 as given by secondary sources.
+  4 tests, which show the gap between twelve withholdings and the annual tax (1,502.40 against 1,500 JOD).
+
 ## 0.5.1
 
 * Brackets of `impot_revenu/bareme.yaml` and `impot_revenu/contribution_solidarite.yaml` written in the long form

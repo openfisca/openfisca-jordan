@@ -1,0 +1,26 @@
+description: Monthly withholding for the national solidarity contribution, on wages above 16,666 JOD a month
+metadata:
+  type: marginal_rate
+  threshold_unit: currency-JOD
+  rate_unit: /1
+  reference:
+    2019-01-01:
+      title: >-
+        تعليمات اقتطاع ضريبة الدخل لسنة 2019، التعليمات التنفيذية رقم (2) لسنة 2019, المادة 3 (أ/2): « ما نسبته (1%) عن كل دينار يزيد على (16666) دينار شهرياً » (Executive Instructions No. 2 of 2019 on income tax withholding, issued under art. 12 F of Law No. 34 of 2014, art. 3 A.2; applicable from 1 January 2019, art. 1 and 16) — Official Gazette No. 5558, 31 January 2019, p. 380, as given by Adaleh and Sarhint (issue not seen); text read in the Sarh tax library, https://online.sarhint.com/tax-library/withholding-instructions-2-2019, a republication of the official file
+  documentation: >-
+    One twelfth of the 200,000 JOD threshold of art. 11 F.1.f of Law No. 34 of 2014, as replaced by Law No. 38 of 2018,
+    rounded down. The text does not say whether the threshold applies before or after the exemptions; it is applied
+    here to the same base as the schedule, after one twelfth of the exemptions.
+brackets:
+  - threshold:
+      2019-01-01:
+        value: 0
+    rate:
+      2019-01-01:
+        value: 0
+  - threshold:
+      2019-01-01:
+        value: 16666
+    rate:
+      2019-01-01:
+        value: 0.01
