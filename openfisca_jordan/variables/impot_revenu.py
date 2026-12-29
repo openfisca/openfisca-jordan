@@ -8,7 +8,7 @@ class revenu_annuel(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Annual income of the person before exemptions (JOD), wages only in this version"
+    label = "Annual wages of the person (JOD); pensions and end-of-service benefits are separate inputs"
 
 
 class a_des_personnes_a_charge(Variable):
@@ -103,7 +103,7 @@ class revenu_imposable(Variable):
 
     def formula_2010_01_01(person, period, parameters):
         exonerations = person("exonerations_impot_revenu", period)
-        return np.floor(max_(person("revenu_annuel", period) - exonerations, 0))
+        return np.floor(max_(person("revenu_brut_imposable", period) - exonerations, 0))
 
 
 class impot_revenu(Variable):

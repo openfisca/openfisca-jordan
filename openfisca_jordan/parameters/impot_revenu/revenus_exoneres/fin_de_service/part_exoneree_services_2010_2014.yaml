@@ -1,0 +1,20 @@
+description: Exempt share of the end-of-service benefit for the services of 2010-2014
+metadata:
+  unit: /1
+  reference:
+    2010-01-01:
+      title: >-
+        قانون مؤقت رقم (28) لسنة 2009، قانون ضريبة الدخل, المادة 4 (أ/14/ب): « بنسبة (50%) بقدر تعلقها بالفترة التالية لتاريخ نفاذ احكام هذا القانون » (Temporary Income Tax Law No. 28 of 2009, art. 4 A.14 b: 50 % for the period after the entry into force of the law; in force on 1 January 2010, art. 1, for the tax periods 2010 to 2014) — Arabic text read in the ISTD reproduction of the law, p. 9-10; Official Gazette reference not seen
+    2015-01-01:
+      title: >-
+        قانون ضريبة الدخل رقم (34) لسنة 2014, المادة 4 (أ/12/ب): « إخضاع المبالغ التي تزيد عن (5000) دينار من مكافأة نهاية الخدمة المستحقة للموظف اعتباراً من 1/1/2010 » (Law No. 34 of 2014, art. 4 A.12 b: the amounts above 5,000 JOD due for services from 1 January 2010 are taxable; no share, as enacted; in force on 1 January 2015) — Official Gazette No. 5320, 31 December 2014, p. 7396 (page seen in the ISTD reproduction of the Gazette; issue number and date as given by secondary sources)
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 4, المادة 4 (أ/13/ب): « بنسبة (50%) عن خدمات الموظف من تاريخ 1/1/2010 ولغاية 31/12/2014 » (Law No. 38 of 2018, art. 4, amending art. 4 A of Law No. 34 of 2014, art. 4 A.13 b) — Official Gazette, p. 7288 (page seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2010-01-01:
+    value: 0.5
+  2015-01-01:
+    value: null
+  2019-01-01:
+    value: 0.5
