@@ -1,0 +1,28 @@
+name: OpenFisca Jordan
+
+on:
+  push:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: astral-sh/setup-uv@v4
+      - name: Install
+        run: uv sync --extra dev --python ${{ matrix.python-version }}
+      - name: Lint
+        run: |
+          uv run ruff check openfisca_jordan
+          uv run yamllint -d relaxed tests openfisca_jordan/parameters
+      - name: Test
+        run: uv run openfisca test --country-package openfisca_jordan tests
