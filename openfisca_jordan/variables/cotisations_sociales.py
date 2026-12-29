@@ -17,7 +17,7 @@ class salaire_mensuel(Variable):
     value_type = float
     entity = Person
     definition_period = MONTH
-    label = "Monthly wage of the insured person (JOD)"
+    label = "Monthly wage of the person (JOD), base of the social security contributions and of the income tax withholding"
 
 
 class affilie_securite_sociale(Variable):

@@ -1,0 +1,31 @@
+# Loi temporaire 28/2009 (2010-2014) : art. 9 A-B (12 000 + 12 000, plafond 24 000 par famille), art. 11 A
+# (7 % jusqu'à 12 000, 14 % au-delà), art. 11 D (arrondi au dinar inférieur). Pas de frais justifiés avant 2015.
+
+- name: Single wage earner, 24,000 JOD in 2012
+  period: 2012
+  input:
+    revenu_annuel: 24000
+  output:
+    # 24,000 - 12,000 = 12,000 : 12,000 x 7 %
+    revenu_imposable: 12000
+    impot_revenu: 840
+
+- name: Couple with dependants, one wage of 60,000 JOD in 2014
+  period: 2014
+  input:
+    revenu_annuel: 60000
+    a_des_personnes_a_charge: true
+    frais_justifies_contribuable: 2000
+  output:
+    # 60,000 - 24,000 = 36,000 : 840 + 24,000 x 14 % ; documented expenses not deductible before 2015
+    exonerations_impot_revenu: 24000
+    revenu_imposable: 36000
+    impot_revenu: 4200
+
+- name: Single wage earner below the exemption, 2010
+  period: 2010
+  input:
+    revenu_annuel: 11500.75
+  output:
+    revenu_imposable: 0
+    impot_revenu: 0

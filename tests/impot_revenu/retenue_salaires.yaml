@@ -1,0 +1,45 @@
+# Retenue mensuelle sur les salaires, instructions exécutives 2/2019, art. 3 A : barème mensuel de 416 JOD par
+# tranche (83 333 au-delà de 25 %), après 1/12 des exemptions de l'art. 9 A.1 et A.2 ; 1 % au-delà de 16 666 JOD
+# par mois pour la contribution nationale. Comparaison avec l'impôt annuel des cas types de bareme.yaml.
+
+- name: Single, 2,000 JOD a month in 2025
+  period: 2025-01
+  input:
+    salaire_mensuel: 2000
+  output:
+    # 2,000 - 9,000 / 12 = 1,250 : 20.8 + 41.6 + 62.4 + 2 x 20 %
+    base_retenue_salaire: 1250
+    retenue_impot_revenu_salaire: 125.2
+    retenue_contribution_solidarite_salaire: 0
+    # x 12 = 1,502.4 for an annual tax of 1,500 (brackets of 416 instead of 416.67)
+
+- name: One earner with dependants, 5,000 JOD a month in 2025
+  period: 2025-01
+  input:
+    salaire_mensuel: 5000
+    a_des_personnes_a_charge:
+      2025: true
+  output:
+    # 5,000 - 18,000 / 12 = 3,500 : 208 + 1,836 x 25 %
+    base_retenue_salaire: 3500
+    retenue_impot_revenu_salaire: 667
+    # x 12 = 8,004 for an annual tax of 8,000
+
+- name: Single, 20,000 JOD a month in 2025
+  period: 2025-01
+  input:
+    salaire_mensuel: 20000
+  output:
+    # base 19,250 : 208 + 17,586 x 25 % ; solidarity (19,250 - 16,666) x 1 %
+    retenue_impot_revenu_salaire: 4604.5
+    retenue_contribution_solidarite_salaire: 25.84
+
+- name: Single, 2,000 JOD a month in 2019 (exemption of 10,000 JOD)
+  period: 2019-06
+  absolute_error_margin: 0.01
+  input:
+    salaire_mensuel: 2000
+  output:
+    # 2,000 - 10,000 / 12 = 1,166.67 : 20.8 + 41.6 + 334.67 x 15 %
+    base_retenue_salaire: 1166.67
+    retenue_impot_revenu_salaire: 112.6
