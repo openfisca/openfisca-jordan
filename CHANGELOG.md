@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+* National solidarity contribution of natural persons, 1 % of taxable income above 200,000 JOD (art. 11 F.1.f,
+  Law No. 38 of 2018, from 2019).
+* CI: ruff, yamllint and openfisca test on Python 3.11 and 3.12.
+
 ## 0.2.0
 
 * Lot 1 (MOD-04): income tax of individuals, Law No. 34 of 2014 — exemptions of art. 9 A.1 and A.2 (2015, 2019,
