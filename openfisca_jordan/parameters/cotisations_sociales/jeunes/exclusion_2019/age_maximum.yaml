@@ -1,0 +1,15 @@
+description: Highest age of the worker who may be excluded from old-age insurance
+metadata:
+  unit: year
+  reference:
+    2019-10-01:
+      title: >-
+        قانون رقم (24) لسنة 2019، قانون معدل لقانون الضمان الاجتماعي, المادة 2، المادة 4 (د/1) المضافة: « العاملين الذين لا تتجاوز أعمارهم الثامنة والعشرين عاماً » (Law No. 24 of 2019 amending the Social Security Law, art. 2, adding art. 4 D.1: workers not older than 28; in force on its publication, art. 1) — Official Gazette p. 5554 (page seen); No. 5599 of 1 October 2019 as given by an SSC text (issue not seen)
+    2023-01-01:
+      title: >-
+        قانون معدل لقانون الضمان الاجتماعي رقم (11) لسنة 2023, المادة 2: « تلغى الفقرة (د) من المادة (4) من القانون الأصلي » (Law No. 11 of 2023, art. 2, repealing art. 4 D, in force on 1 January 2023, art. 1) — Official Gazette No. 5851, 16 April 2023, p. 1782 (read in the Adaleh reproduction; issue not seen)
+values:
+  2019-10-01:
+    value: 28
+  2023-01-01:
+    value: null

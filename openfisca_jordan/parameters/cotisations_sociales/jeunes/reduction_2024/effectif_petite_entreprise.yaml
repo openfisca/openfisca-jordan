@@ -1,0 +1,9 @@
+description: Largest number of employees of a small firm
+metadata:
+  reference:
+    2024-08-01:
+      title: >-
+        نظام رقم (45) لسنة 2024، نظام تخفيض اشتراكات تأمين الشيخوخة والعجز والوفاة للعاملين في منشآت القطاع الخاص, المادة 2: « المنشأة الصغيرة: المنشأة التي لا يزيد عدد العاملين فيها على (25) خمسة وعشرين عاملا » (Regulation No. 45 of 2024 on the reduction of the old-age, disability and death contributions of private-sector employees, art. 2; issued under art. 59 C of Law No. 1 of 2014 as amended by Law No. 11 of 2023, which caps the reduction at 50 %) — Official Gazette No. 5942, in force on 1 August 2024 as printed by the SSC edition (issue not seen); Arabic text read in the SSC edition (ssc-reglement-reduction-cotisations-vieillesse-2024-ar.pdf, p. 7)
+values:
+  2024-08-01:
+    value: 25

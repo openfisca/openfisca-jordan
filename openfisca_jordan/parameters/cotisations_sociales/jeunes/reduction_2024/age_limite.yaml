@@ -1,0 +1,10 @@
+description: Age the worker must not have completed to qualify for the reduction
+metadata:
+  unit: year
+  reference:
+    2024-08-01:
+      title: >-
+        نظام رقم (45) لسنة 2024، نظام تخفيض اشتراكات تأمين الشيخوخة والعجز والوفاة للعاملين في منشآت القطاع الخاص, المادة 4 (ب/3): « أن لا يكون قد أكمل سن الثلاثين » (Regulation No. 45 of 2024 on the reduction of the old-age, disability and death contributions of private-sector employees, art. 4 B.3; also Jordanian, not previously insured, not an employer or self-employed; issued under art. 59 C of Law No. 1 of 2014 as amended by Law No. 11 of 2023, which caps the reduction at 50 %) — Official Gazette No. 5942, in force on 1 August 2024 as printed by the SSC edition (issue not seen); Arabic text read in the SSC edition (ssc-reglement-reduction-cotisations-vieillesse-2024-ar.pdf, p. 7)
+values:
+  2024-08-01:
+    value: 30

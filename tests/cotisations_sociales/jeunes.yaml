@@ -1,0 +1,93 @@
+# Jeunes salariés : exclusion de l'assurance vieillesse (art. 4 D, loi 24/2019, JO p. 5554 ; abrogé au 1/1/2023 par
+# la loi 11/2023, art. 2) ; réduction de la part patronale vieillesse (art. 59 C ; règlement 45/2024, art. 2-4, dès le
+# 1/8/2024). Taux de 2017 et après : vieillesse 11 / 6,5 %, accidents 2 %, maternité 0,75 %, chômage 0,5 / 1 %.
+
+- name: Young worker excluded from old-age insurance, small firm, 2021
+  period: 2021-05
+  input:
+    salaire_mensuel: 1000
+    age: 25
+    effectif_entreprise: 10
+    exclusion_vieillesse_jeune_demandee: true
+  output:
+    exclusion_vieillesse_jeune: true
+    # salarié : chômage 1 % ; employeur : 1 % invalidité-décès + 2 + 0,75 + 0,5 %
+    cotisations_sociales_salarie: 10
+    cotisations_sociales_employeur: 42.5
+  absolute_error_margin: 0.01
+
+- name: Worker of 29 not excluded, 2021
+  period: 2021-05
+  input:
+    salaire_mensuel: 1000
+    age: 29
+    effectif_entreprise: 10
+    exclusion_vieillesse_jeune_demandee: true
+  output:
+    exclusion_vieillesse_jeune: false
+    cotisations_sociales_salarie: 75
+    cotisations_sociales_employeur: 142.5
+  absolute_error_margin: 0.01
+
+- name: Exclusion repealed from 2023
+  period: 2023-03
+  input:
+    salaire_mensuel: 1000
+    age: 25
+    effectif_entreprise: 10
+    exclusion_vieillesse_jeune_demandee: true
+  output:
+    exclusion_vieillesse_jeune: false
+    cotisations_sociales_salarie: 75
+    cotisations_sociales_employeur: 142.5
+  absolute_error_margin: 0.01
+
+- name: No reduction before Regulation No. 45 of 2024, July 2024
+  period: 2024-07
+  input:
+    salaire_mensuel: 1000
+    age: 25
+    effectif_entreprise: 20
+    reduction_vieillesse_jeune_demandee: true
+  output:
+    cotisations_sociales_employeur: 142.5
+  absolute_error_margin: 0.01
+
+- name: Reduction of 40 % in a small firm, 2025
+  period: 2025-01
+  input:
+    salaire_mensuel: 1000
+    age: 25
+    effectif_entreprise: 20
+    reduction_vieillesse_jeune_demandee: true
+  output:
+    reduction_vieillesse_employeur_jeune: 0.4
+    # 11 % x 60 % + 3,25 %
+    cotisations_sociales_employeur: 98.5
+    cotisations_sociales_salarie: 75
+  absolute_error_margin: 0.01
+
+- name: Reduction of 20 % in a medium firm, 2025
+  period: 2025-01
+  input:
+    salaire_mensuel: 1000
+    age: 25
+    effectif_entreprise: 40
+    reduction_vieillesse_jeune_demandee: true
+  output:
+    # 11 % x 80 % + 3,25 %
+    cotisations_sociales_employeur: 120.5
+  absolute_error_margin: 0.01
+
+- name: No reduction in a firm of 60, for a worker of 30, or for a worker already insured, 2025
+  period: 2025-01
+  input:
+    salaire_mensuel: [1000, 1000, 1000]
+    age: [25, 30, 25]
+    effectif_entreprise: [60, 20, 20]
+    deja_assure_auparavant: [false, false, true]
+    reduction_vieillesse_jeune_demandee: [true, true, true]
+  output:
+    reduction_vieillesse_employeur_jeune: [0, 0, 0]
+    cotisations_sociales_employeur: [142.5, 142.5, 142.5]
+  absolute_error_margin: 0.01
