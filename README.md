@@ -2,10 +2,15 @@
 
 OpenFisca model of the Jordanian tax and benefit system (MOD-04).
 
-This version is a skeleton: entities, an empty parameter tree and one input variable. The legislation
-(income tax, social security contributions, cash transfers) will come in lots, each parameter value citing
-the Arabic text that sets it and its reference in the *Official Gazette* (الجريدة الرسمية). The legal analysis
-is documented in the [Jordan Tax-Benefit Guide](https://public-policy-guides.github.io/jordan/).
+Version 0.2 (lot 1) covers the **income tax of individuals** (Income Tax Law No. 34 of 2014, قانون ضريبة
+الدخل رقم (34) لسنة 2014): personal exemption and exemption for dependants (art. 9 A.1 and A.2), taxable income
+rounded down to the dinar (art. 11 E) and schedule of art. 11 A, as enacted from 2015 and as replaced by Law
+No. 38 of 2018 from 2019. Not yet coded: documented expenses (art. 9 A.3), ceilings on exemptions (art. 9 B, C),
+the national solidarity contribution (art. 11 F) and schedules before 2015.
+
+Every parameter value cites the Arabic text that sets it, with its reference in the *Official Gazette*
+(الجريدة الرسمية), as established in the [Jordan Tax-Benefit Guide](https://public-policy-guides.github.io/jordan/);
+the *Gazette* archive is not online, so issue numbers are given as the texts or secondary sources state them.
 
 ## Install and test
 

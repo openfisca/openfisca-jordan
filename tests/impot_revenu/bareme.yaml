@@ -1,0 +1,52 @@
+# Cas types du guide Jordanie (docs/notes/income-tax-research-note-2026-12-22.md, § 3) : 2020 et après,
+# salaire seul, sans frais justifiés (art. 9 A.3 non codé), cotisation SSC non déduite.
+
+- name: Single wage earner, 24,000 JOD in 2025
+  period: 2025
+  input:
+    revenu_annuel: 24000
+  output:
+    # 24,000 - 9,000 = 15,000 : 250 + 500 + 750
+    revenu_imposable: 15000
+    impot_revenu: 1500
+
+- name: Single wage earner, 60,000 JOD in 2025
+  period: 2025
+  input:
+    revenu_annuel: 60000
+  output:
+    # 51,000 : 250 + 500 + 750 + 1,000 + 31,000 x 25 %
+    impot_revenu: 10250
+
+- name: Couple with two children, one wage of 60,000 JOD in 2025
+  period: 2025
+  input:
+    revenu_annuel: 60000
+    a_des_personnes_a_charge: true
+  output:
+    # 60,000 - 18,000 = 42,000
+    revenu_imposable: 42000
+    impot_revenu: 8000
+
+- name: Single wage earner, 24,000 JOD in 2019 (exemption 10,000)
+  period: 2019
+  input:
+    revenu_annuel: 24000
+  output:
+    # 14,000 : 250 + 500 + 600
+    impot_revenu: 1350
+
+- name: Single wage earner, 30,000 JOD in 2016 (Law No. 34 of 2014 as enacted)
+  period: 2016
+  input:
+    revenu_annuel: 30000
+  output:
+    # 30,000 - 12,000 = 18,000 : 7 % of 10,000 + 14 % of 8,000
+    impot_revenu: 1820
+
+- name: Top bracket, 1,000,000 JOD of taxable income in 2025 (control of the guide)
+  period: 2025
+  input:
+    revenu_annuel: 1009000
+  output:
+    impot_revenu: 247500

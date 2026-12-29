@@ -1,0 +1,51 @@
+description: Schedule of art. 11 A of Income Tax Law No. 34 of 2014, for the annual taxable income of a natural person
+metadata:
+  type: marginal_rate
+  threshold_unit: currency-JOD
+  rate_unit: /1
+  reference:
+    2015-01-01:
+      title: >-
+        قانون ضريبة الدخل رقم (34) لسنة 2014, المادة 11 (أ) (Income Tax Law No. 34 of 2014, art. 11 A, as enacted;
+        in force on 1 January 2015, art. 1) — Official Gazette No. 5320, 31 December 2014, p. 7390 (page seen;
+        issue number and date as given by secondary sources, issue not seen)
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 11 (أ/1) كما عدلت (Law No. 38 of 2018 amending Law
+        No. 34 of 2014, art. 11 A.1 as replaced; Arabic consolidated text p. 16, ISTD English translation p. 13) —
+        Official Gazette No. 5547, 2 December 2018, p. 7285 (as given by eastlaws.com; issue not seen)
+  documentation: >-
+    Values and sources as in the Jordan Tax-Benefit Guide, Income tax chapter
+    (https://public-policy-guides.github.io/jordan/, dispositifs/income-tax.yml, steps loi-2014 and loi-2018).
+    The Arabic text is authoritative; the ISTD English translation is unofficial. Schedules before 2015 are not
+    coded; the 1 % national solidarity contribution above 200,000 JOD (art. 11 F.1.f) is not coded yet.
+brackets:
+  - threshold:
+      2015-01-01: 0
+    rate:
+      2015-01-01: 0.07
+      2019-01-01: 0.05
+  - threshold:
+      2015-01-01: 10000
+      2019-01-01: 5000
+    rate:
+      2015-01-01: 0.14
+      2019-01-01: 0.10
+  - threshold:
+      2015-01-01: 20000
+      2019-01-01: 10000
+    rate:
+      2015-01-01: 0.20
+      2019-01-01: 0.15
+  - threshold:
+      2019-01-01: 15000
+    rate:
+      2019-01-01: 0.20
+  - threshold:
+      2019-01-01: 20000
+    rate:
+      2019-01-01: 0.25
+  - threshold:
+      2019-01-01: 1000000
+    rate:
+      2019-01-01: 0.30
