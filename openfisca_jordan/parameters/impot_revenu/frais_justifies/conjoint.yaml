@@ -1,0 +1,13 @@
+description: Deduction for documented expenses of the taxpayer's spouse, at most (from 2020)
+metadata:
+  unit: currency-JOD
+  reference:
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 7، المادة 9 (أ/3/ب) كما عدلت: « الف دينار لزوج المكلف تبدأ من سنة (2020) وما تلاها » (Law No. 38 of 2018, art. 7,
+        art. 9 A.3.b: 1,000 JOD for the spouse from 2020; none in 2019) — Official Gazette, p. 7290-7291 (pages seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2019-01-01:
+    value: 0
+  2020-01-01:
+    value: 1000

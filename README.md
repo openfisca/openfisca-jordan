@@ -6,7 +6,9 @@ Version 0.2 (lot 1) covers the **income tax of individuals** (Income Tax Law No.
 الدخل رقم (34) لسنة 2014): personal exemption and exemption for dependants (art. 9 A.1 and A.2), taxable income
 rounded down to the dinar (art. 11 E) and schedule of art. 11 A, as enacted from 2015 and as replaced by Law
 No. 38 of 2018 from 2019, and the national solidarity contribution of 1 % above 200,000 JOD (art. 11 F.1.f, from
-2019). Not yet coded: documented expenses (art. 9 A.3), ceilings on exemptions (art. 9 B, C) and schedules before 2015.
+2019). From version 0.4, the deductions for documented expenses (art. 9 A.2 as enacted, A.3 from 2019) and the
+ceiling on all exemptions (art. 9 B-C) are coded too. Not yet coded: monthly withholding, the split of the
+dependants' exemption between breadwinners (art. 9 E) and schedules before 2015.
 
 Every parameter value cites the Arabic text that sets it, with its reference in the *Official Gazette*
 (الجريدة الرسمية), as established in the [Jordan Tax-Benefit Guide](https://public-policy-guides.github.io/jordan/);

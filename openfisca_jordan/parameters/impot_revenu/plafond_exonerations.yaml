@@ -1,0 +1,17 @@
+description: Ceiling on all the exemptions of art. 9 A granted to the taxpayer, the spouse and the dependants
+metadata:
+  unit: currency-JOD
+  reference:
+    2015-01-01:
+      title: >-
+        قانون ضريبة الدخل رقم (34) لسنة 2014, المادة 9 (ب/1): « ثمانية وعشرين ألف دينار للمكلف ولزوجه ولمن يعيلهم » (Law No. 34 of 2014,
+        art. 9 B.1, as enacted: 28,000 JOD) — Official Gazette No. 5320, 31 December 2014, p. 7402 (page seen in the ISTD reproduction of the Gazette; issue number and date as given by secondary sources)
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 7، المادة 9 (ب/1) و(ج) كما عدلت: « (23000) دينار » (Law No. 38 of 2018, art. 7, art. 9 B.1
+        and C: 23,000 JOD, joint or separate returns of the spouses) — Official Gazette, p. 7290-7291 (pages seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2015-01-01:
+    value: 28000
+  2019-01-01:
+    value: 23000

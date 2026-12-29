@@ -1,0 +1,18 @@
+description: Ceiling of the deduction for documented expenses of the taxpayer and dependants together (2015-2018)
+metadata:
+  unit: currency-JOD
+  reference:
+    2015-01-01:
+      title: >-
+        قانون ضريبة الدخل رقم (34) لسنة 2014, المادة 9 (أ/2): « بحد أقصى مقداره أربعة آلاف دينار » (Law No. 34 of 2014, art. 9 A.2,
+        as enacted: expenses, including technical, engineering and legal services, up to 4,000 JOD for the taxpayer and
+        dependants together, on invoices) — Official Gazette No. 5320, 31 December 2014, p. 7402 (page seen in the ISTD reproduction of the Gazette; issue number and date as given by secondary sources)
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 7 (Law No. 38 of 2018, art. 7, replacing art. 9: the household ceiling gives way to
+        amounts per person, art. 9 A.3) — Official Gazette, p. 7290-7291 (pages seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2015-01-01:
+    value: 4000
+  2019-01-01:
+    value: null
