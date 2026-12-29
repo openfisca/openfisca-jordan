@@ -1,0 +1,33 @@
+# Retenue sur pensions, instructions 2/2019, art. 8 : sur ce qui dépasse 2 500 JD de pension brute mensuelle, selon
+# l'art. 3 A (barème mensuel de 416 JD après 1/12 des exemptions de l'art. 9 A.1-A.2).
+
+- name: Pension of 4,000 JOD a month, single, 2025
+  period: 2025-01
+  input:
+    pension_brute_mensuelle: 4000
+  output:
+    # 4,000 - 2,500 = 1,500 ; - 750 = 750 : 20.8 + 334 x 10 %
+    base_retenue_pension: 750
+    retenue_impot_revenu_pension: 54.2
+    # x 12 = 650.4 for an annual tax of 650 (revenus_exoneres.yaml)
+  absolute_error_margin: 0.01
+
+- name: Pension of 3,000 JOD a month with dependants, 2025
+  period: 2025-01
+  input:
+    pension_brute_mensuelle: 3000
+    a_des_personnes_a_charge:
+      2025: true
+  output:
+    # 500 - 1,500 < 0
+    retenue_impot_revenu_pension: 0
+
+- name: Pension of 20,000 JOD a month, 2025
+  period: 2025-01
+  input:
+    pension_brute_mensuelle: 20000
+  output:
+    # 17,500 - 750 = 16,750 : 208 + 15,086 x 25 % ; solidarity (16,750 - 16,666) x 1 %
+    retenue_impot_revenu_pension: 3979.5
+    retenue_contribution_solidarite_pension: 0.84
+  absolute_error_margin: 0.01

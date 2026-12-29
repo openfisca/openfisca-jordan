@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0
+
+* Monthly withholding on pensions from 2019 (MOD-04), Executive Instructions No. 2 of 2019, art. 8: the legal person
+  that pays a pension withholds on the part of the gross monthly pension above 2,500 JOD, under art. 3 A (monthly
+  schedule after one twelfth of the exemptions of art. 9 A.1-A.2, read as part of the reference; 1 % above 16,666
+  JOD). Variables base_retenue_pension, retenue_impot_revenu_pension, retenue_contribution_solidarite_pension. 3 tests.
+
 ## 0.11.0
 
 * Suspension of old-age insurance in March, April and May 2020 (MOD-04), Defence Order No. 1 of 2020, items 1 and 2
