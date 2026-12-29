@@ -4,11 +4,11 @@ Monthly, on the wage capped at the ceiling of art. 20 A. Covers the private-sect
 insurances (old age, disability and death; work injury; maternity; unemployment). Voluntary members (art. 7 and
 59 A.3) pay the old-age, disability and death insurance only. Young workers: exclusion from old-age
 insurance in small firms (art. 4 D, October 2019 to 2022) and reduction of the employer's old-age contribution
-(art. 59 C, Regulation No. 45 of 2024, from August 2024). Not modelled: military insured persons, hazardous
-occupations, the suspension of March-May 2020.
+(art. 59 C, Regulation No. 45 of 2024, from August 2024). Suspension of old-age insurance in March-May 2020
+(Defence Order No. 1 of 2020). Not modelled: military insured persons, hazardous occupations.
 """
 
-from openfisca_core.model_api import MONTH, Variable, min_, not_, select
+from openfisca_core.model_api import MONTH, Variable, max_, min_, not_, select
 
 from openfisca_jordan.entities import Person
 
@@ -54,11 +54,11 @@ class cotisations_sociales_salarie(Variable):
         return person("assiette_cotisations_sociales", period) * (taux.vieillesse_invalidite_deces + taux.chomage)
 
     def formula_2019_10_01(person, period, parameters):
-        # Art. 4 D (2019-2022) : le jeune exclu ne cotise pas à l'assurance vieillesse, invalidité et décès.
+        # Hors assurance vieillesse (art. 4 D, 2019-2022 ; ordre de défense n° 1, mars-mai 2020) : pas de part salariale.
         taux = parameters(period).cotisations_sociales.salarie
-        exclu = person("exclusion_vieillesse_jeune", period)
+        hors = person("hors_assurance_vieillesse", period)
         return person("assiette_cotisations_sociales", period) * (
-            taux.vieillesse_invalidite_deces * (1 - exclu) + taux.chomage
+            taux.vieillesse_invalidite_deces * (1 - hors) + taux.chomage
         )
 
     def formula_2023_01_01(person, period, parameters):
@@ -83,13 +83,10 @@ class cotisations_sociales_employeur(Variable):
         )
 
     def formula_2019_10_01(person, period, parameters):
-        # Art. 4 D (2019-2022) : pour le jeune exclu, 1 % d'invalidité et décès au lieu de l'assurance vieillesse.
-        p = parameters(period).cotisations_sociales
-        taux = p.employeur
-        exclu = person("exclusion_vieillesse_jeune", period)
-        vieillesse = (
-            taux.vieillesse_invalidite_deces * (1 - exclu) + p.jeunes.exclusion_2019.taux_invalidite_deces * exclu
-        )
+        # Hors assurance vieillesse : 1 % d'invalidité et décès au lieu de la part patronale vieillesse.
+        taux = parameters(period).cotisations_sociales.employeur
+        hors = person("hors_assurance_vieillesse", period)
+        vieillesse = taux.vieillesse_invalidite_deces * (1 - hors) + person("taux_invalidite_deces_substitution", period)
         return person("assiette_cotisations_sociales", period) * (
             vieillesse + taux.accidents_travail + taux.maternite + taux.chomage
         )
@@ -216,3 +213,75 @@ class reduction_vieillesse_employeur_jeune(Variable):
             default=0,
         )
         return eligible * taux
+
+
+class secteur_prive_code_travail(Variable):
+    value_type = bool
+    default_value = True
+    entity = Person
+    definition_period = MONTH
+    label = (
+        "The person works in a private firm under the Labour Code (not in the public sector, Greater Amman, a "
+        "municipality, a state-owned company or a public institution)"
+    )
+
+
+class maintien_assurance_vieillesse_2020(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    label = "The firm keeps this employee in old-age insurance in March-May 2020 (Defence Order No. 1 of 2020, item 2)"
+
+
+class suspension_vieillesse_2020(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    label = "Old-age insurance of the employee suspended in March, April and May 2020 (Defence Order No. 1 of 2020, item 1)"
+    reference = "Defence Order No. 1 of 2020, items 1 and 2, Official Gazette No. 5626, 19 March 2020, p. 1918"
+
+    def formula_2020_03_01(person, period, parameters):
+        return person("secteur_prive_code_travail", period) * not_(
+            person("maintien_assurance_vieillesse_2020", period)
+        )
+
+    def formula_2020_06_01(person, period, parameters):
+        return person.filled_array(False)
+
+
+class hors_assurance_vieillesse(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    label = "The employee is outside old-age insurance this month: young worker excluded (art. 4 D) or suspension of 2020"
+
+    def formula_2019_10_01(person, period, parameters):
+        return person("exclusion_vieillesse_jeune", period) + person("suspension_vieillesse_2020", period)
+
+
+class taux_invalidite_deces_substitution(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = "Disability and death rate paid by the firm for an employee outside old-age insurance (1 % in both cases)"
+    reference = (
+        "Social Security Law No. 1 of 2014, art. 4 D.1 (2019-2022); Defence Order No. 1 of 2020, item 1"
+    )
+
+    def formula_2019_10_01(person, period, parameters):
+        p = parameters(period).cotisations_sociales.jeunes.exclusion_2019
+        return person("exclusion_vieillesse_jeune", period) * p.taux_invalidite_deces
+
+    def formula_2020_03_01(person, period, parameters):
+        p = parameters(period).cotisations_sociales
+        return max_(
+            person("exclusion_vieillesse_jeune", period) * p.jeunes.exclusion_2019.taux_invalidite_deces,
+            person("suspension_vieillesse_2020", period) * p.suspension_2020.taux_invalidite_deces,
+        )
+
+    def formula_2020_06_01(person, period, parameters):
+        p = parameters(period).cotisations_sociales.jeunes.exclusion_2019
+        return person("exclusion_vieillesse_jeune", period) * p.taux_invalidite_deces
+
+    def formula_2023_01_01(person, period, parameters):
+        return person.filled_array(0.0)

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0
+
+* Suspension of old-age insurance in March, April and May 2020 (MOD-04), Defence Order No. 1 of 2020, items 1 and 2
+  (Official Gazette No. 5626, 19 March 2020, p. 1918, read in the reproduction of Workers House): employees of private
+  firms under the Labour Code pay no old-age share; the firm pays 1 % for disability and death instead of its
+  old-age share, unless it keeps the employee in old-age insurance. New inputs secteur_prive_code_travail and
+  maintien_assurance_vieillesse_2020; variables suspension_vieillesse_2020, hors_assurance_vieillesse and
+  taux_invalidite_deces_substitution, shared with the exclusion of young workers of art. 4 D. 5 tests.
+
 ## 0.10.0
 
 * Old-age contributions of young workers (MOD-04). Art. 4 D of Law No. 1 of 2014, added by Law No. 24 of 2019 (art. 2,

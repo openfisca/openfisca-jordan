@@ -1,0 +1,21 @@
+description: Disability and death contribution paid by the firm while old-age insurance is suspended, on the wage subject to deduction
+metadata:
+  unit: /1
+  reference:
+    2020-03-01:
+      title: >-
+        أمر دفاع رقم (1) لسنة 2020 صادر بمقتضى أحكام قانون الدفاع رقم (13) لسنة 1992, أولاً، البند 1: « يعلق تطبيق تأمين الشيخوخة ... خلال الفترة للأشهر آذار ونيسان وأيار لعام 2020 على جميع العمال الخاضعين لأحكام قانون العمل في منشآت القطاع الخاص ... على أن يستمر تطبيق تأمين العجز الطبيعي وتأمين الوفاة الطبيعية ... على أن تلتزم المنشأة بأداء 1% من أجور العاملين الخاضعة للاقتطاع » (Defence Order No. 1 of 2020, item 1: old-age insurance suspended for March, April and May 2020 for all workers subject to the Labour Code in private firms, public-sector firms, Greater Amman, municipalities, state-owned companies and public institutions excepted; disability and death insurance continue, the firm paying 1 % of the wages subject to deduction, besides the contributions of the other insurances) —
+        Official Gazette No. 5626, 19 March 2020, p. 1918 (page and issue seen in the reproduction of Workers House)
+    2020-06-01:
+      title: >-
+        End of the period of three months fixed by Defence Order No. 1 of 2020, item 1 (March, April and May 2020) —
+        Official Gazette No. 5626, 19 March 2020, p. 1918
+  documentation: >-
+    Item 2 of the order lets a firm keep all or some of its employees in old-age insurance, the contributions of the
+    period being spread without interest until 31 December 2023. The order does not mention the insured's share:
+    with old-age insurance suspended, it is read here as not withheld.
+values:
+  2020-03-01:
+    value: 0.01
+  2020-06-01:
+    value: null

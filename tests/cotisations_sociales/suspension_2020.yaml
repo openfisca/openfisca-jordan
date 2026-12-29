@@ -1,0 +1,56 @@
+# Ordre de défense n° 1 de 2020 (JO n° 5626 du 19/3/2020, p. 1918) : assurance vieillesse suspendue en mars, avril et
+# mai 2020 pour les salariés du privé soumis au code du travail ; l'entreprise paie 1 % pour l'invalidité et le décès.
+# Taux de 2020 : vieillesse 11 / 6,5 %, accidents 2 %, maternité 0,75 %, chômage 0,5 / 1 %.
+
+- name: Private employee, April 2020
+  period: 2020-04
+  input:
+    salaire_mensuel: 1000
+  output:
+    suspension_vieillesse_2020: true
+    # salarié : chômage 1 % ; employeur : 1 % + 2 + 0,75 + 0,5 %
+    cotisations_sociales_salarie: 10
+    cotisations_sociales_employeur: 42.5
+  absolute_error_margin: 0.01
+
+- name: Firm keeping old-age insurance, or public-sector employee, April 2020
+  period: 2020-04
+  input:
+    salaire_mensuel: [1000, 1000]
+    maintien_assurance_vieillesse_2020: [true, false]
+    secteur_prive_code_travail: [true, false]
+  output:
+    suspension_vieillesse_2020: [false, false]
+    cotisations_sociales_salarie: [75, 75]
+    cotisations_sociales_employeur: [142.5, 142.5]
+  absolute_error_margin: 0.01
+
+- name: Before and after the suspension, February and June 2020
+  period: 2020-02
+  input:
+    salaire_mensuel: 1000
+  output:
+    cotisations_sociales_employeur: 142.5
+    cotisations_sociales_salarie: 75
+  absolute_error_margin: 0.01
+
+- name: June 2020
+  period: 2020-06
+  input:
+    salaire_mensuel: 1000
+  output:
+    suspension_vieillesse_2020: false
+    cotisations_sociales_employeur: 142.5
+  absolute_error_margin: 0.01
+
+- name: Young worker excluded under art. 4 D during the suspension, May 2020
+  period: 2020-05
+  input:
+    salaire_mensuel: 1000
+    age: 25
+    effectif_entreprise: 10
+    exclusion_vieillesse_jeune_demandee: true
+  output:
+    # 1 % once, not twice
+    cotisations_sociales_employeur: 42.5
+  absolute_error_margin: 0.01
