@@ -1,8 +1,9 @@
 """Exempt income of art. 4 A of the income tax law: pensions, end-of-service benefits, disability.
 
 Temporary Law No. 28 of 2009 (2010-2014), Law No. 34 of 2014 as enacted (2015-2018), as amended by Law No. 38 of
-2018 (from 2019). Not modelled: the monthly withholding on pensions (Executive Instructions No. 2 of 2019, art. 8),
-the withholding of 1 % on end-of-service benefits above 200,000 JOD (art. 4 C of the instructions).
+2018 (from 2019). The monthly withholding on pensions (Executive Instructions No. 2 of 2019, art. 8) is in
+impot_revenu.py. Not modelled: the withholding of 1 % on end-of-service benefits above 200,000 JOD (art. 4 C of the
+instructions).
 """
 
 from openfisca_core.model_api import ADD, MONTH, YEAR, Variable, max_, not_, set_input_divide_by_period

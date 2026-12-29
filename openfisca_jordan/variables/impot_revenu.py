@@ -197,3 +197,47 @@ class retenue_contribution_solidarite_salaire(Variable):
     def formula_2019_01_01(person, period, parameters):
         bareme = parameters(period).impot_revenu.retenue_salaires.contribution_solidarite
         return bareme.calc(person("base_retenue_salaire", period))
+
+
+class base_retenue_pension(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = (
+        "Part of the gross monthly pension above the exempt amount and above one twelfth of the exemptions of art. 9 A.1 "
+        "and A.2, base of the withholding by the payer of the pension (JOD)"
+    )
+    reference = "Executive Instructions No. 2 of 2019 on income tax withholding, art. 8, referring to art. 3 A"
+
+    def formula_2019_01_01(person, period, parameters):
+        # Art. 8 : retenue « وفقاً لأحكام الفقرة (أ) من المادة (3) » sur ce qui dépasse 2 500 JD ; lu comme le renvoi
+        # à tout l'art. 3 A, abattement d'un douzième des exemptions compris (pas d'autre lecture dans les textes vus).
+        p = parameters(period).impot_revenu
+        exonerations = p.exoneration_personnelle + p.exoneration_personnes_a_charge * person(
+            "a_des_personnes_a_charge", period.this_year
+        )
+        return max_(person("pension_imposable", period) - exonerations / 12, 0)
+
+
+class retenue_impot_revenu_pension(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = "Income tax withheld from the monthly pension by the legal person that pays it (JOD), a payment on account"
+    reference = "Executive Instructions No. 2 of 2019 on income tax withholding, art. 8 and 3 A.1"
+
+    def formula_2019_01_01(person, period, parameters):
+        bareme = parameters(period).impot_revenu.retenue_salaires.bareme
+        return bareme.calc(person("base_retenue_pension", period))
+
+
+class retenue_contribution_solidarite_pension(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = "National solidarity contribution withheld from the monthly pension (JOD), 1 % above 16,666 JOD a month"
+    reference = "Executive Instructions No. 2 of 2019 on income tax withholding, art. 8 and 3 A.2"
+
+    def formula_2019_01_01(person, period, parameters):
+        bareme = parameters(period).impot_revenu.retenue_salaires.contribution_solidarite
+        return bareme.calc(person("base_retenue_pension", period))
