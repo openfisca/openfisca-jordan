@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0
+
+* National solidarity contribution on end-of-service benefits from 2019 (MOD-04), Executive Instructions No. 2 of
+  2019, art. 4 C: 1 % of each dinar above 200,000 JOD of the benefit after its exempt part, with the threshold and
+  rate of art. 11 F.1.f of the law. Variable contribution_solidarite_fin_service. 2 tests.
+
 ## 0.12.0
 
 * Monthly withholding on pensions from 2019 (MOD-04), Executive Instructions No. 2 of 2019, art. 8: the legal person

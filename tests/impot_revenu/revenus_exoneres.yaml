@@ -94,3 +94,21 @@
     # 30,000 x 50 % = 15,000 ; - 12,000 = 3,000 : 7 %
     indemnite_fin_service_imposable: 15000
     impot_revenu: 210
+
+- name: End-of-service benefit above 200,000 JOD after the exemption, 2025
+  period: 2025
+  input:
+    indemnite_fin_service_depuis_2015: 265000
+  output:
+    # 265,000 - 15,000 = 250,000 : 9 % = 22,500 ; solidarity (250,000 - 200,000) x 1 % = 500 (instr. 2/2019, art. 4 C)
+    indemnite_fin_service_imposable: 250000
+    impot_indemnite_fin_service: 22500
+    contribution_solidarite_fin_service: 500
+  absolute_error_margin: 0.1
+
+- name: End-of-service benefit below the threshold, 2025
+  period: 2025
+  input:
+    indemnite_fin_service_depuis_2015: 100000
+  output:
+    contribution_solidarite_fin_service: 0

@@ -2,8 +2,7 @@
 
 Temporary Law No. 28 of 2009 (2010-2014), Law No. 34 of 2014 as enacted (2015-2018), as amended by Law No. 38 of
 2018 (from 2019). The monthly withholding on pensions (Executive Instructions No. 2 of 2019, art. 8) is in
-impot_revenu.py. Not modelled: the withholding of 1 % on end-of-service benefits above 200,000 JOD (art. 4 C of the
-instructions).
+impot_revenu.py.
 """
 
 from openfisca_core.model_api import ADD, MONTH, YEAR, Variable, max_, not_, set_input_divide_by_period
@@ -144,3 +143,24 @@ class revenu_brut_imposable(Variable):
         revenu = person("revenu_annuel", period) + person("pension_imposable", period, options=[ADD])
         revenu = max_(revenu - person("exoneration_handicap", period), 0)
         return revenu * not_(person("aveugle_ou_incapacite_totale", period))
+
+
+class contribution_solidarite_fin_service(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "National solidarity contribution withheld from the end-of-service benefit (JOD): 1 % of each dinar above "
+        "200,000 JOD of the benefit after its exempt part"
+    )
+    reference = (
+        "Executive Instructions No. 2 of 2019 on income tax withholding, art. 4 C: « على صاحب العمل أن يقتطع لحساب "
+        "المساهمة الوطنية ما نسبته (1%) عن كل دينار يزيد على 200000 دينار من مكافأة نهاية الخدمة المستحقة بعد إجراء "
+        "التنزيل الوارد في الفقرة (أ) من هذه المادة »; Law No. 34 of 2014, art. 11 F.1.f, as replaced by Law No. 38 of 2018"
+    )
+
+    def formula_2019_01_01(person, period, parameters):
+        # Même seuil et même taux que l'art. 11 F.1.f (paramètre contribution_solidarite), appliqués à la part de
+        # l'indemnité qui reste après l'exonération (art. 4 A des instructions = art. 4 A.13 b-c de la loi).
+        bareme = parameters(period).impot_revenu.contribution_solidarite
+        return bareme.calc(person("indemnite_fin_service_imposable", period))
