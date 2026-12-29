@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0
+
+* Voluntary insured persons of the Social Security Corporation (MOD-04), Social Security Law No. 1 of 2014, art. 7
+  and 59 A.3: cotisation_volontaire on the declared wage (input salaire_soumis_cotisation_volontaire) capped at the
+  ceiling of art. 20 A; rate 14.5 % raised by 0.75 point each January from 2014 up to 17.5 % (15.25 % in 2014, 17.5 %
+  from 2017), unchanged by Law No. 11 of 2023. Arabic text read in the SSC edition of the law (p. 54) and in the
+  Adaleh reproduction of Law No. 11 of 2023. 3 tests.
+
 ## 0.8.0
 
 * Art. 9 E of Law No. 34 of 2014, from 2019 (Law No. 38 of 2018, art. 7; Arabic text read on the Gazette, p. 7291):

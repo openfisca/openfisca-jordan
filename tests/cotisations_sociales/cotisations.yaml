@@ -50,3 +50,30 @@
   output:
     cotisations_sociales_salarie: 0
     cotisations_sociales_employeur: 0
+
+- name: Voluntary insured person, wage of 800 JOD declared in 2025
+  period: 2025-03
+  input:
+    salaire_soumis_cotisation_volontaire: 800
+  output:
+    # 800 x 17.5 % (art. 59 A.3)
+    cotisation_volontaire: 140
+  absolute_error_margin: 0.01
+
+- name: Voluntary insured person in 2014, first step of the increase
+  period: 2014-06
+  input:
+    salaire_soumis_cotisation_volontaire: 1000
+  output:
+    # 1,000 x 15.25 %
+    cotisation_volontaire: 152.5
+  absolute_error_margin: 0.01
+
+- name: Voluntary insured person above the ceiling, 2020
+  period: 2020-01
+  input:
+    salaire_soumis_cotisation_volontaire: 4000
+  output:
+    # 3,000 x 17.5 %
+    cotisation_volontaire: 525
+  absolute_error_margin: 0.01

@@ -1,9 +1,10 @@
 """Social security contributions of employees, Social Security Law No. 1 of 2014.
 
 Monthly, on the wage capped at the ceiling of art. 20 A. Covers the private-sector employee subject to all
-insurances (old age, disability and death; work injury; maternity; unemployment). Not modelled: voluntary
-members (art. 59 A.3), military insured persons, hazardous occupations, the reductions for young workers
-(art. 4 D, 2019-2022; art. 59 C and Regulation No. 45 of 2024) and the suspension of March-May 2020.
+insurances (old age, disability and death; work injury; maternity; unemployment). Voluntary members (art. 7 and
+59 A.3) pay the old-age, disability and death insurance only. Not modelled: military insured persons,
+hazardous occupations, the reductions for young workers (art. 4 D, 2019-2022; art. 59 C and Regulation No. 45 of
+2024) and the suspension of March-May 2020.
 """
 
 from openfisca_core.model_api import MONTH, Variable, min_
@@ -67,3 +68,26 @@ class cotisations_sociales_employeur(Variable):
         return person("assiette_cotisations_sociales", period) * (
             taux.vieillesse_invalidite_deces + taux.accidents_travail + taux.maternite + taux.chomage
         )
+
+
+class salaire_soumis_cotisation_volontaire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = "Monthly wage subject to deduction declared by a voluntary insured person (JOD), within the bylaws (art. 7 D)"
+
+
+class cotisation_volontaire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    label = (
+        "Old-age, disability and death contribution paid by a voluntary insured person (JOD), employer's and insured's "
+        "shares together, on the declared wage capped at the ceiling of art. 20 A"
+    )
+    reference = "Social Security Law No. 1 of 2014, art. 7, 20 A and 59 A.3"
+
+    def formula_2014_01_01(person, period, parameters):
+        p = parameters(period).cotisations_sociales
+        assiette = min_(person("salaire_soumis_cotisation_volontaire", period), p.plafond_salaire)
+        return assiette * p.volontaire
