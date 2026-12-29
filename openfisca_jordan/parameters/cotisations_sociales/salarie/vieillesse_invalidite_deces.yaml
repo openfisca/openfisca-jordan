@@ -1,0 +1,24 @@
+description: Old-age, disability and death insurance, insured's rate (art. 59 A.2)
+metadata:
+  unit: /1
+  reference:
+    2014-01-01:
+      title: >-
+        قانون الضمان الاجتماعي رقم (1) لسنة 2014, المادة 59 (أ/2) (Social Security Law No. 1 of 2014, art. 59 A.2: "five and a half per cent ... increased by (0.25%) in January of each year as of 1/1/2014, up to a maximum of (6.5%)"; SSC Arabic edition p. 54) —
+        Official Gazette No. 5267, 29 January 2014, p. 493 (as given by secondary sources; issue not seen); Arabic text read in the SSC edition of the law (ssc-loi-1-2014-ar.pdf)
+    2023-01-01:
+      title: >-
+        قانون معدل لقانون الضمان الاجتماعي رقم (11) لسنة 2023, المادة 6 (Law No. 11 of 2023, art. 6, art. 59 A.2 as
+        amended: 6.5 per cent, unchanged) — Official Gazette No. 5851, 16 April 2023, p. 1782 (read in the Adaleh
+        reproduction; issue not seen)
+  documentation: >-
+    Same reading as the employer's rate: 5.75 % in 2014, 6, 6.25 and 6.5 % from 2017.
+values:
+  2014-01-01:
+    value: 0.0575
+  2015-01-01:
+    value: 0.06
+  2016-01-01:
+    value: 0.0625
+  2017-01-01:
+    value: 0.065

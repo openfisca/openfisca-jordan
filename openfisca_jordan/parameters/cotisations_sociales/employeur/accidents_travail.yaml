@@ -1,0 +1,13 @@
+description: Work injury insurance, employer's rate (art. 24 A)
+metadata:
+  unit: /1
+  reference:
+    2014-01-01:
+      title: >-
+        قانون الضمان الاجتماعي رقم (1) لسنة 2014, المادة 24 (أ) (Social Security Law No. 1 of 2014, art. 24 A: "monthly contributions paid by the firm at the rate of (two per cent) of the wages of the insured"; SSC Arabic edition p. 35) —
+        Official Gazette No. 5267, 29 January 2014, p. 493 (as given by secondary sources; issue not seen); Arabic text read in the SSC edition of the law (ssc-loi-1-2014-ar.pdf)
+  documentation: >-
+    Art. 33 lets the Board raise the rate up to 4 % for some firms: not modelled.
+values:
+  2014-01-01:
+    value: 0.02

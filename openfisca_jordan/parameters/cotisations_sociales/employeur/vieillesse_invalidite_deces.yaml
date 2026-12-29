@@ -1,0 +1,27 @@
+description: Old-age, disability and death insurance, employer's rate (art. 59 A.1)
+metadata:
+  unit: /1
+  reference:
+    2014-01-01:
+      title: >-
+        قانون الضمان الاجتماعي رقم (1) لسنة 2014, المادة 59 (أ/1) (Social Security Law No. 1 of 2014, art. 59 A.1: "nine per cent ... increased by half per cent in January of each year as of 1/1/2014, up to a maximum of eleven per cent"; SSC Arabic edition p. 54) —
+        Official Gazette No. 5267, 29 January 2014, p. 493 (as given by secondary sources; issue not seen); Arabic text read in the SSC edition of the law (ssc-loi-1-2014-ar.pdf)
+    2023-01-01:
+      title: >-
+        قانون معدل لقانون الضمان الاجتماعي رقم (11) لسنة 2023, المادة 6 (Law No. 11 of 2023, art. 6, art. 59 A.1 as
+        amended: 11 per cent, unchanged) — Official Gazette No. 5851, 16 April 2023, p. 1782 (read in the Adaleh
+        reproduction; issue not seen)
+  documentation: >-
+    Read as a first increase on 1 January 2014: 9.5 % in 2014, then 10, 10.5 and 11 % from 2017; the total
+    of 21.75 % reached in 2017 matches the SSC annual report 2020 (p. 12-13). Not modelled: the young-worker
+    exemption (art. 4 D, 2019-2022), the reductions for Jordanians under 30 (art. 59 C, Regulation No. 45 of 2024),
+    hazardous occupations (+1 point), military insured persons, the suspension of March-May 2020 (Defence Order No. 1).
+values:
+  2014-01-01:
+    value: 0.095
+  2015-01-01:
+    value: 0.1
+  2016-01-01:
+    value: 0.105
+  2017-01-01:
+    value: 0.11

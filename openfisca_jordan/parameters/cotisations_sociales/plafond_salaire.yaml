@@ -1,0 +1,15 @@
+description: Monthly wage ceiling on which contributions are calculated (art. 20 A)
+metadata:
+  unit: currency-JOD
+  reference:
+    2014-01-01:
+      title: >-
+        قانون الضمان الاجتماعي رقم (1) لسنة 2014, المادة 20 (أ) (Social Security Law No. 1 of 2014, art. 20 A: "the maximum wage on which contributions are calculated shall be three thousand dinars"; SSC Arabic edition p. 29) —
+        Official Gazette No. 5267, 29 January 2014, p. 493 (as given by secondary sources; issue not seen); Arabic text read in the SSC edition of the law (ssc-loi-1-2014-ar.pdf)
+  documentation: >-
+    Art. 20 B adjusts the ceiling each January to inflation (art. 90 A.1): the adjusted values were not found
+    (SSC annual reports, consolidated texts), so the 2014 value is carried forward. Art. 20 C keeps a 5,000 JOD
+    ceiling for persons insured before 15 October 2009 and for military insured persons: not modelled.
+values:
+  2014-01-01:
+    value: 3000

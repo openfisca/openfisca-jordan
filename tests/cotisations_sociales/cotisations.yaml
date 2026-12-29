@@ -1,0 +1,52 @@
+- name: Contributions on a 1,000 JOD monthly wage (2025)
+  absolute_error_margin: 0.01
+  period: 2025-03
+  input:
+    salaire_mensuel: 1000
+  output:
+    # 6.5 % + 1 %
+    cotisations_sociales_salarie: 75
+    # 11 % + 2 % + 0.75 % + 0.5 %
+    cotisations_sociales_employeur: 142.5
+
+- name: Wage above the ceiling of 3,000 JOD (2025)
+  absolute_error_margin: 0.01
+  period: 2025-03
+  input:
+    salaire_mensuel: 5000
+  output:
+    assiette_cotisations_sociales: 3000
+    cotisations_sociales_salarie: 225
+    cotisations_sociales_employeur: 427.5
+
+- name: First increase of art. 59 A on 1 January 2014 (2014)
+  absolute_error_margin: 0.01
+  period: 2014-06
+  input:
+    salaire_mensuel: 1000
+  output:
+    # 5.75 % + 1 %
+    cotisations_sociales_salarie: 67.5
+    # 9.5 % + 2 % + 0.75 % + 0.5 %
+    cotisations_sociales_employeur: 127.5
+
+- name: Phase-in, 2016
+  absolute_error_margin: 0.01
+  period: 2016-01
+  input:
+    salaire_mensuel: 1000
+  output:
+    # 6.25 % + 1 %
+    cotisations_sociales_salarie: 72.5
+    # 10.5 % + 3.25 %
+    cotisations_sociales_employeur: 137.5
+
+- name: Not insured
+  absolute_error_margin: 0.01
+  period: 2025-03
+  input:
+    salaire_mensuel: 1000
+    affilie_securite_sociale: false
+  output:
+    cotisations_sociales_salarie: 0
+    cotisations_sociales_employeur: 0
