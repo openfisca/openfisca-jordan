@@ -18,6 +18,22 @@ class a_des_personnes_a_charge(Variable):
     label = "The taxpayer supports a spouse or children (exemption of art. 9 A.2 of Law No. 34 of 2014)"
 
 
+class part_exoneration_personnes_a_charge(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    default_value = 1
+    label = (
+        "Share of the exemption for dependants claimed by this taxpayer when several breadwinners claim it: share of "
+        "the support shown by invoices or documents, otherwise equal shares (art. 9 E, from 2019)"
+    )
+    reference = (
+        "Law No. 34 of 2014, art. 9 E (هـ), as replaced by Law No. 38 of 2018, art. 7 — Official Gazette p. 7291: "
+        "« وفي حال التقدم للاستفادة من هذا الإعفاء من اكثر من مكلف معيل يتم تقاسمها حسب نسبة الاعالة شريطة تقديم "
+        "فواتير او مستندات معززه لذلك والا فانه يتم تقاسمها بالتساوي بين المعيلين »"
+    )
+
+
 class nombre_enfants_a_charge(Variable):
     value_type = int
     entity = Person
@@ -82,13 +98,26 @@ class exonerations_impot_revenu(Variable):
     entity = Person
     definition_period = YEAR
     label = "Exemptions of art. 9 A of the income tax law (JOD), within the ceiling of art. 9 B (and C from 2015)"
-    reference = "Temporary Income Tax Law No. 28 of 2009, art. 9 A-B (2010-2014); Income Tax Law No. 34 of 2014, art. 9 A, B and C"
+    reference = "Temporary Income Tax Law No. 28 of 2009, art. 9 A-B (2010-2014); Income Tax Law No. 34 of 2014, art. 9 A, B and C, and E from 2019"
 
     def formula_2010_01_01(person, period, parameters):
         p = parameters(period).impot_revenu
         exonerations = (
             p.exoneration_personnelle
             + p.exoneration_personnes_a_charge * person("a_des_personnes_a_charge", period)
+            + person("deduction_frais_justifies", period)
+        )
+        return min_(exonerations, p.plafond_exonerations)
+
+    def formula_2019_01_01(person, period, parameters):
+        # Art. 9 E (2019) : l'exemption des personnes à charge se partage entre les soutiens de famille qui la
+        # demandent ; la femme soutien de famille y a droit.
+        p = parameters(period).impot_revenu
+        exonerations = (
+            p.exoneration_personnelle
+            + p.exoneration_personnes_a_charge
+            * person("a_des_personnes_a_charge", period)
+            * person("part_exoneration_personnes_a_charge", period)
             + person("deduction_frais_justifies", period)
         )
         return min_(exonerations, p.plafond_exonerations)
