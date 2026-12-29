@@ -1,0 +1,12 @@
+description: Rate of the separate tax on the taxable part of the end-of-service benefit
+metadata:
+  unit: /1
+  reference:
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 4, المادة 4 (أ/13/د): « المبالغ التي تزيد عما ورد في (ب، ج) من هذا البند تفرض عليها ضريبة بمقدار 9% » (Law No. 38 of 2018, art. 4, amending art. 4 A of Law No. 34 of 2014, art. 4 A.13 d: 9 % on the amounts above items b and c) — Official Gazette, p. 7288 (page seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+  documentation: >-
+    Before 2019 the taxable part joins the other income and the schedule of art. 11 A.
+values:
+  2019-01-01:
+    value: 0.09

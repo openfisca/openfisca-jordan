@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+* Exempt income of art. 4 A (MOD-04), 2010 onwards: exempt part of the gross monthly pension (4,000 JOD under Law
+  No. 28 of 2009, 3,500 JOD under Law No. 34 of 2014, 2,500 JOD from 2019); end-of-service benefit (services before
+  2010 exempt; 50 % of later services in 2010-2014; above 5,000 JOD taxable on the schedule in 2015-2018; from 2019,
+  50 % of the services of 2010-2014 and the first 15,000 JOD of later services exempt, the rest taxed apart at 9 %);
+  income of the blind and of persons totally incapacitated; 2,000 JOD per person with a disability from 2019 (art.
+  4 A.20). New variable revenu_brut_imposable, base of revenu_imposable. Arabic text read on the Gazette pages
+  reproduced by the ISTD (p. 7396 for 2014; p. 7288-7289 for Law No. 38 of 2018) and in the ISTD reproduction of
+  Law No. 28 of 2009 (p. 9-10). 9 tests.
+
 ## 0.6.0
 
 * Income tax of 2010-2014, temporary Law No. 28 of 2009 (MOD-04): schedule of art. 11 A (7 % up to 12,000 JOD,

@@ -1,0 +1,15 @@
+description: Exempt amount of the end-of-service benefit due for services from 1 January 2010 (2015-2018)
+metadata:
+  unit: currency-JOD
+  reference:
+    2015-01-01:
+      title: >-
+        قانون ضريبة الدخل رقم (34) لسنة 2014, المادة 4 (أ/12/ب) (Law No. 34 of 2014, art. 4 A.12 b: the amounts above 5,000 JOD are taxable, as enacted; in force on 1 January 2015) — Official Gazette No. 5320, 31 December 2014, p. 7396 (page seen in the ISTD reproduction of the Gazette; issue number and date as given by secondary sources)
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 4, المادة 4 (أ/13) (Law No. 38 of 2018, art. 4, amending art. 4 A of Law No. 34 of 2014, art. 4 A.13, replacing A.12: the services of 2010-2014 and from 2015 are treated apart) — Official Gazette, p. 7288 (page seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2015-01-01:
+    value: 5000
+  2019-01-01:
+    value: null

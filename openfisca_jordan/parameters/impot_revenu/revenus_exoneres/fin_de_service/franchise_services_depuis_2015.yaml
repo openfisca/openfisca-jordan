@@ -1,0 +1,10 @@
+description: Exempt amount of the end-of-service benefit due for services from 1 January 2015
+metadata:
+  unit: currency-JOD
+  reference:
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 4, المادة 4 (أ/13/ج): « لأول (15000) خمسة عشر ألف دينار عن خدمات الموظف من تاريخ 1/1/2015 » (Law No. 38 of 2018, art. 4, amending art. 4 A of Law No. 34 of 2014, art. 4 A.13 c) — Official Gazette, p. 7288 (page seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2019-01-01:
+    value: 15000

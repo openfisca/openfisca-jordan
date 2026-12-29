@@ -1,0 +1,96 @@
+# Revenus exonérés de l'art. 4 A : pensions (4 000 / 3 500 / 2 500 JD par mois), fin de service, handicap,
+# aveugles et incapacité totale. Textes : loi 28/2009 art. 4 A ; loi 34/2014 art. 4 A (JO p. 7396) ; loi 38/2018
+# art. 4 (JO p. 7288-7289).
+
+- name: Retiree, pension of 4,000 JOD a month in 2025
+  period: 2025
+  input:
+    pension_brute_mensuelle: 48000
+  output:
+    # (4,000 - 2,500) x 12 = 18,000 ; - 9,000 = 9,000 : 250 + 400
+    pension_imposable:
+      2025-01: 1500
+    revenu_imposable: 9000
+    impot_revenu: 650
+
+- name: Retiree, pension of 5,000 JOD a month in 2017
+  period: 2017
+  input:
+    pension_brute_mensuelle: 60000
+  output:
+    # (5,000 - 3,500) x 12 = 18,000 ; - 12,000 = 6,000 : 7 %
+    revenu_imposable: 6000
+    impot_revenu: 420
+
+- name: Retiree, pension of 5,000 JOD a month in 2012
+  period: 2012
+  input:
+    pension_brute_mensuelle: 60000
+  output:
+    # (5,000 - 4,000) x 12 = 12,000 ; - 12,000 = 0
+    revenu_imposable: 0
+
+- name: Wage of 24,000 JOD and one disabled person in 2025
+  period: 2025
+  input:
+    revenu_annuel: 24000
+    nombre_personnes_handicapees: 1
+  output:
+    # 24,000 - 2,000 - 9,000 = 13,000 : 250 + 500 + 450
+    revenu_imposable: 13000
+    impot_revenu: 1200
+
+- name: Disability exemption not yet in force in 2018
+  period: 2018
+  input:
+    revenu_annuel: 24000
+    nombre_personnes_handicapees: 1
+  output:
+    # 24,000 - 12,000 = 12,000 : 700 + 2,000 x 14 %
+    revenu_imposable: 12000
+    impot_revenu: 980
+
+- name: Blind wage earner, 50,000 JOD in 2025
+  period: 2025
+  input:
+    revenu_annuel: 50000
+    aveugle_ou_incapacite_totale: true
+  output:
+    revenu_imposable: 0
+    impot_revenu: 0
+
+- name: End-of-service benefit in 2025
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    indemnite_fin_service_avant_2010: 10000
+    indemnite_fin_service_2010_2014: 8000
+    indemnite_fin_service_depuis_2015: 20000
+  output:
+    # 8,000 x 50 % + (20,000 - 15,000) = 9,000, taxed apart at 9 % ; not on the schedule
+    indemnite_fin_service_imposable: 9000
+    impot_indemnite_fin_service: 810
+    impot_revenu: 0
+
+- name: End-of-service benefit in 2017
+  period: 2017
+  input:
+    indemnite_fin_service_avant_2010: 10000
+    indemnite_fin_service_2010_2014: 8000
+    indemnite_fin_service_depuis_2015: 20000
+  output:
+    # 28,000 - 5,000 = 23,000 on the schedule ; - 12,000 = 11,000 : 700 + 140
+    indemnite_fin_service_imposable: 23000
+    revenu_imposable: 11000
+    impot_revenu: 840
+    impot_indemnite_fin_service: 0
+
+- name: End-of-service benefit in 2012
+  period: 2012
+  input:
+    indemnite_fin_service_avant_2010: 10000
+    indemnite_fin_service_2010_2014: 30000
+  output:
+    # 30,000 x 50 % = 15,000 ; - 12,000 = 3,000 : 7 %
+    indemnite_fin_service_imposable: 15000
+    impot_revenu: 210

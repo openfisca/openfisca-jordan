@@ -1,0 +1,20 @@
+description: Exempt part of the gross monthly pension, disability pension included
+metadata:
+  unit: currency-JOD
+  reference:
+    2010-01-01:
+      title: >-
+        قانون مؤقت رقم (28) لسنة 2009، قانون ضريبة الدخل, المادة 4 (أ/15): « اول (4000) اربعة الف دينار من الراتب التقاعدي الشهري الذي يدفعه شخص مقيم » (Temporary Income Tax Law No. 28 of 2009, art. 4 A.15: the first 4,000 JOD of the monthly pension paid by a resident person; in force on 1 January 2010, art. 1, for the tax periods 2010 to 2014) — Arabic text read in the ISTD reproduction of the law, p. 9; Official Gazette reference not seen
+    2015-01-01:
+      title: >-
+        قانون ضريبة الدخل رقم (34) لسنة 2014, المادة 4 (أ/13): « أول (3500) ثلاثة آلاف وخمسمائة دينار من إجمالي الراتب التقاعدي الشهري بما فيه المعلولية » (Law No. 34 of 2014, art. 4 A.13: the first 3,500 JOD of the gross monthly pension, disability pension included, as enacted; in force on 1 January 2015) — Official Gazette No. 5320, 31 December 2014, p. 7396 (page seen in the ISTD reproduction of the Gazette; issue number and date as given by secondary sources)
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 4, المادة 4 (أ/14): « أول (2500) دينار من اجمالي الراتب التقاعدي الشهري بما فيه المعلولية » (Law No. 38 of 2018, art. 4, amending art. 4 A of Law No. 34 of 2014, art. 4 A.14: the first 2,500 JOD) — Official Gazette, p. 7288 (page seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+values:
+  2010-01-01:
+    value: 4000
+  2015-01-01:
+    value: 3500
+  2019-01-01:
+    value: 2500

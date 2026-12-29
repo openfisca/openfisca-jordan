@@ -1,0 +1,12 @@
+description: Exempt amount for each person with a continuous or permanent disability (taxpayer, spouse, dependent children), per year
+metadata:
+  unit: currency-JOD
+  reference:
+    2019-01-01:
+      title: >-
+        قانون معدل لقانون ضريبة الدخل رقم (38) لسنة 2018, المادة 4, المادة 4 (أ/20): « مبلغ (2000) الفي دينار لكل شخص من ذوي الإعاقة المستمرة والدائمة » (Law No. 38 of 2018, art. 4, amending art. 4 A of Law No. 34 of 2014, art. 4 A.20, added) — Official Gazette, p. 7289 (page seen in the ISTD reproduction of the Gazette); No. 5547, 2 December 2018, as given by eastlaws.com (issue number not seen)
+  documentation: >-
+    Persons covered (taxpayer, spouse, dependent children holding the card of the disability law) as in the Executive Instructions No. 2 of 2019, art. 9. Exempt income, deducted before the exemptions of art. 9 and outside their ceiling, as the ISTD described it (Roya News, 2019).
+values:
+  2019-01-01:
+    value: 2000
