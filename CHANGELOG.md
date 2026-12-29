@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+* Social security contributions of employees, Social Security Law No. 1 of 2014 (MOD-04): monthly variables
+  salaire_mensuel, affilie_securite_sociale, assiette_cotisations_sociales, cotisations_sociales_salarie and
+  cotisations_sociales_employeur. Rates of art. 59 A (old age, disability and death: 9.5 / 5.75 % in 2014 rising to
+  11 / 6.5 % in 2017; confirmed unchanged by Law No. 11 of 2023), art. 24 A (work injury 2 %), art. 42 A.1
+  (maternity 0.75 %) and art. 48 (unemployment 0.5 / 1 %); wage ceiling of art. 20 A (3,000 JOD, indexation of
+  art. 20 B not applied: values not found). Arabic text read in the SSC edition of the law; Gazette No. 5267 as
+  given by secondary sources. 5 tests.
+
 ## 0.4.1
 
 * `openfisca_jordan/units.yaml`: units of the parameters (`/1`, `currency-JOD`, year, month, day), required by
